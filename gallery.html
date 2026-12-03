@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gidugu&family=DM+Sans:wght@300;700&display=swap" rel="stylesheet">
+  <!-- all the styling is in style.css (same folder). no JavaScript on this page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =============== MENU (opens when it's the #menu target) =============== -->
+  <nav class="menu" id="menu">
+    <a class="menu-close" href="#" aria-label="Close menu">✕</a>
+    <h2 class="menu-title">MENU</h2>
+    <a class="menu-link" href="index.html">HOME</a>
+    <a class="menu-link" href="blank.html">ABOUT</a>
+    <a class="menu-link" href="blank.html">STORY</a>
+    <!-- "current" = the page you're on (cyan) -->
+    <a class="menu-link current" href="gallery.html">GALLERY</a>
+    <a class="menu-link" href="characters.html">CHARACTERS</a>
+  </nav>
+
+  <div class="page">
+    <a class="menu-icon" href="#menu" aria-label="Open menu">☰</a>
+
+    <h1 class="red-title gallery-title">GALLERY</h1>
+
+    <!-- =============== GALLERY GRID =============== -->
+    <!-- each picture is a link to its pop-up below (href="#art-1" opens id="art-1") -->
+    <main class="gallery-grid">
+      <a class="gallery-tile" href="#art-1">
+        <img src="images/gallery/the-cat-and-the-dog.jpg" alt="Open The Cat &amp; The Dog">
+      </a>
+      <a class="gallery-tile" href="#art-2">
+        <img src="images/gallery/scratch-marks.jpg" alt="Open Scratch Marks">
+      </a>
+      <a class="gallery-tile" href="#art-3">
+        <img src="images/gallery/eyes.jpg" alt="Open Eyes">
+      </a>
+      <a class="gallery-tile" href="#art-4">
+        <img src="images/gallery/just-a-toy.jpg" alt="Open Just a Toy">
+      </a>
+      <a class="gallery-tile" href="#art-5">
+        <img src="images/gallery/corpse-locked.jpg" alt="Open Corpse">
+      </a>
+      <a class="gallery-tile" href="#art-6">
+        <img src="images/gallery/bleeding-out.jpg" alt="Open Closet">
+      </a>
+    </main>
+  </div>
+
+  <!-- =============== POP-UPS (1 per picture) =============== -->
+  <!-- hidden until their id is the :target (see ARTWORK POP-UP in style.css).
+       to add a picture: copy a tile above AND a pop-up below, and give both the same new id -->
+
+  <!-- 1. The Cat & The Dog -->
+  <section class="artwork" id="art-1">
+    <div class="artwork-box">
+      <!-- href="#close" points to an id that doesn't exist, so nothing is the target = this closes -->
+      <a class="artwork-close" href="#close" aria-label="Close">✕</a>
+
+      <img class="artwork-image" src="images/gallery/the-cat-and-the-dog.jpg" alt="Painting titled The Cat &amp; The Dog: Cat grins from behind Dog, its clawed hands gripping Dog's face as Dog's red eyes glow, lit in red and blue on black">
+
+      <div class="artwork-info">
+        <h2 class="artwork-title">THE CAT &amp; THE DOG</h2>
+        <!-- PLACEHOLDER: write about this piece -->
+        <p class="artwork-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+        <!-- song bar (just for looks) -->
+        <div class="song-bar">
+          <div class="song-played"></div>
+          <div class="song-dot"></div>
+          <div class="song-left"></div>
+        </div>
+        <!-- ◀◀ ▶ ▶▶: tiny player page for this picture's song (same trick as the home page) -->
+        <iframe class="player-frame" src="players/player-1.html" title="Music player: The Cat & The Dog" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Scratch Marks -->
+  <section class="artwork" id="art-2">
+    <div class="artwork-box">
+      <!-- href="#close" points to an id that doesn't exist, so nothing is the target = this closes -->
+      <a class="artwork-close" href="#close" aria-label="Close">✕</a>
+
+      <img class="artwork-image" src="images/gallery/scratch-marks.jpg" alt="Cat, with glowing blue eyes behind white hair, wraps a black clawed hand over Dog's face from behind as Dog bleeds from the mouth, on a red background">
+
+      <div class="artwork-info">
+        <h2 class="artwork-title">SCRATCH MARKS</h2>
+        <!-- PLACEHOLDER: write about this piece -->
+        <p class="artwork-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+        <!-- song bar (just for looks) -->
+        <div class="song-bar">
+          <div class="song-played"></div>
+          <div class="song-dot"></div>
+          <div class="song-left"></div>
+        </div>
+        <!-- ◀◀ ▶ ▶▶: tiny player page for this picture's song (same trick as the home page) -->
+        <iframe class="player-frame" src="players/player-2.html" title="Music player: Scratch Marks" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Eyes -->
+  <section class="artwork" id="art-3">
+    <div class="artwork-box">
+      <!-- href="#close" points to an id that doesn't exist, so nothing is the target = this closes -->
+      <a class="artwork-close" href="#close" aria-label="Close">✕</a>
+
+      <img class="artwork-image" src="images/gallery/eyes.jpg" alt="Dog crouches, bloodied, in a narrow gap between walls covered in glowing blue eyes">
+
+      <div class="artwork-info">
+        <h2 class="artwork-title">EYES</h2>
+        <!-- PLACEHOLDER: write about this piece -->
+        <p class="artwork-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+        <!-- song bar (just for looks) -->
+        <div class="song-bar">
+          <div class="song-played"></div>
+          <div class="song-dot"></div>
+          <div class="song-left"></div>
+        </div>
+        <!-- ◀◀ ▶ ▶▶: tiny player page for this picture's song (same trick as the home page) -->
+        <iframe class="player-frame" src="players/player-3.html" title="Music player: Eyes" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Just a Toy -->
+  <section class="artwork" id="art-4">
+    <div class="artwork-box">
+      <!-- href="#close" points to an id that doesn't exist, so nothing is the target = this closes -->
+      <a class="artwork-close" href="#close" aria-label="Close">✕</a>
+
+      <img class="artwork-image" src="images/gallery/just-a-toy.jpg" alt="Painting titled Just a Toy: Cat looms over a small scribbled doll of Dog dangling from its claw, with the title in red dotted letters">
+
+      <div class="artwork-info">
+        <h2 class="artwork-title">JUST A TOY</h2>
+        <!-- PLACEHOLDER: write about this piece -->
+        <p class="artwork-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+        <!-- song bar (just for looks) -->
+        <div class="song-bar">
+          <div class="song-played"></div>
+          <div class="song-dot"></div>
+          <div class="song-left"></div>
+        </div>
+        <!-- ◀◀ ▶ ▶▶: tiny player page for this picture's song (same trick as the home page) -->
+        <iframe class="player-frame" src="players/player-4.html" title="Music player: Just a Toy" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Corpse -->
+  <section class="artwork" id="art-5">
+    <div class="artwork-box">
+      <!-- href="#close" points to an id that doesn't exist, so nothing is the target = this closes -->
+      <a class="artwork-close" href="#close" aria-label="Close">✕</a>
+
+      <img class="artwork-image" src="images/gallery/corpse-locked.jpg" alt="Painting titled Corpse Locked in the Bathroom: Dog sits hunched and bloodied on a toilet, drawn in harsh red and orange scribbles">
+
+      <div class="artwork-info">
+        <h2 class="artwork-title">CORPSE</h2>
+        <!-- PLACEHOLDER: write about this piece -->
+        <p class="artwork-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+        <!-- song bar (just for looks) -->
+        <div class="song-bar">
+          <div class="song-played"></div>
+          <div class="song-dot"></div>
+          <div class="song-left"></div>
+        </div>
+        <!-- ◀◀ ▶ ▶▶: tiny player page for this picture's song (same trick as the home page) -->
+        <iframe class="player-frame" src="players/player-5.html" title="Music player: Corpse" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Closet -->
+  <section class="artwork" id="art-6">
+    <div class="artwork-box">
+      <!-- href="#close" points to an id that doesn't exist, so nothing is the target = this closes -->
+      <a class="artwork-close" href="#close" aria-label="Close">✕</a>
+
+      <img class="artwork-image" src="images/gallery/bleeding-out.jpg" alt="Painting titled Bleeding Out Inside My Closet: Dog bares a mouth of red teeth with clawed hands raised, lit pink and purple inside a closet">
+
+      <div class="artwork-info">
+        <h2 class="artwork-title">CLOSET</h2>
+        <!-- PLACEHOLDER: write about this piece -->
+        <p class="artwork-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+
+        <!-- song bar (just for looks) -->
+        <div class="song-bar">
+          <div class="song-played"></div>
+          <div class="song-dot"></div>
+          <div class="song-left"></div>
+        </div>
+        <!-- ◀◀ ▶ ▶▶: tiny player page for this picture's song (same trick as the home page) -->
+        <iframe class="player-frame" src="players/player-6.html" title="Music player: Closet" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

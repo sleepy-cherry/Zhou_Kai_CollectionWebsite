@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orycto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gidugu&family=DM+Sans:wght@300;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =============== MENU (opens when it's the #menu target) =============== -->
+  <nav class="menu" id="menu">
+    <!-- href="#" clears the target = closes the menu -->
+    <a class="menu-close" href="#" aria-label="Close menu">✕</a>
+    <h2 class="menu-title">MENU</h2>
+    <a class="menu-link" href="index.html">HOME</a>
+    <a class="menu-link" href="blank.html">ABOUT</a>
+    <a class="menu-link" href="blank.html">STORY</a>
+    <a class="menu-link" href="gallery.html">GALLERY</a>
+    <!-- "current" = the section you're in (cyan) -->
+    <a class="menu-link current" href="characters.html">CHARACTERS</a>
+  </nav>
+
+  <div class="page">
+    <!-- href="#menu" makes the menu the target = opens it -->
+    <a class="menu-icon" href="#menu" aria-label="Open menu">☰</a>
+
+    <main class="character">
+
+      <!-- =============== LEFT COLUMN =============== -->
+      <section class="panel">
+        <!-- "headshot" = a close-up drawing, so the crop stays centered -->
+        <img class="portrait headshot" src="images/orycto-headshot.png" alt="Close-up of Orycto, pale blue with big dark blue eyes and long ears, looking up against a blue background">
+
+        <p class="quote quote-box">"Ut enim ad minima<br>veniam, quis nostrum."</p>
+
+        <div class="notes">
+          <h2 class="notes-title">NOTES:</h2>
+          <ul>
+            <li>Detail 1</li>
+            <li>Detail 2</li>
+            <li>Detail 3</li>
+            <li>Detail 4</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =============== MIDDLE COLUMN =============== -->
+      <section class="middle">
+        <div class="name-box">
+          <a class="name-arrow" href="suricat.html">←</a>
+          <h1 class="name">ORYCTO</h1>
+          <a class="name-arrow" href="dog.html">→</a>
+        </div>
+
+        <!-- no hover version for Orycto. to add one, copy Dog's 2-image full-art block -->
+        <div class="full-art">
+          <img src="images/orycto.png" alt="Full-body drawing of Orycto: pale blue with long ears and big dark blue eyes, a fluffy black collar, a cropped blue hoodie with wide sleeves, studded leg bands and fluffy black leg warmers">
+        </div>
+      </section>
+
+      <!-- =============== RIGHT COLUMN: TABS =============== -->
+      <!-- same name="tabs" on all 3 = opening one closes the others -->
+      <section class="panel">
+
+        <details class="tab" name="tabs">
+          <summary>INVENTORY</summary>
+          <!-- "tab-content" = animates in when the tab opens -->
+          <!-- PLACEHOLDER: swap for Orycto's inventory drawing -->
+          <img class="tab-content" src="images/placeholder-inventory.png" alt="Placeholder for Orycto's inventory drawing">
+        </details>
+
+        <details class="tab" name="tabs">
+          <summary>VITALS</summary>
+
+          <div class="vitals tab-content">
+            <!-- each vital: name, level, then a bar.
+                 change the level class (low / normal / high / critical) to change how full it is -->
+            <div class="vital">
+              <p class="vital-name">HEART RATE</p>
+              <p class="vital-level">Normal</p>
+              <div class="bar"><div class="fill normal"></div></div>
+            </div>
+
+            <div class="vital">
+              <p class="vital-name">BLOOD PRESSURE</p>
+              <p class="vital-level">Normal</p>
+              <div class="bar"><div class="fill normal"></div></div>
+            </div>
+
+            <div class="vital">
+              <p class="vital-name">BODY TEMP</p>
+              <p class="vital-level">Normal</p>
+              <div class="bar"><div class="fill normal"></div></div>
+            </div>
+
+            <div class="vital">
+              <p class="vital-name">BLOOD OXYGEN</p>
+              <p class="vital-level">Normal</p>
+              <div class="bar"><div class="fill normal"></div></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- "open" = this tab starts open -->
+        <details class="tab" name="tabs" open>
+          <summary>ABOUT</summary>
+          <p class="tab-content">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </details>
+
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Characters</title>
+
+  <!-- fonts from Google Fonts: Gidugu for titles, DM Sans 300 (light) + 700 (bold) for text -->
+  <link href="https://fonts.googleapis.com/css2?family=Gidugu&family=DM+Sans:wght@300;700&display=swap" rel="stylesheet">
+
+  <!-- all the styling is in style.css (same folder). no JavaScript on this page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =============== MENU (opens when it's the #menu target) =============== -->
+  <nav class="menu" id="menu">
+    <!-- href="#" clears the target = closes the menu -->
+    <a class="menu-close" href="#" aria-label="Close menu">✕</a>
+    <h2 class="menu-title">MENU</h2>
+    <a class="menu-link" href="index.html">HOME</a>
+    <a class="menu-link" href="blank.html">ABOUT</a>
+    <a class="menu-link" href="blank.html">STORY</a>
+    <a class="menu-link" href="gallery.html">GALLERY</a>
+    <!-- "current" = the page you're on (cyan) -->
+    <a class="menu-link current" href="characters.html">CHARACTERS</a>
+  </nav>
+
+  <div class="page">
+    <!-- href="#menu" makes the menu the target = opens it -->
+    <a class="menu-icon" href="#menu" aria-label="Open menu">☰</a>
+
+    <!-- =============== CHARACTER SELECT =============== -->
+    <main class="select">
+
+      <!-- 1 hidden radio button per character. "checked" = starts on DOG.
+           these MUST come first: the CSS can only look at things AFTER them (~) -->
+      <input class="radio" type="radio" name="character" id="char-1" checked>
+      <input class="radio" type="radio" name="character" id="char-2">
+      <input class="radio" type="radio" name="character" id="char-3">
+      <input class="radio" type="radio" name="character" id="char-4">
+
+      <!-- NAMES: all 4 stacked in one spot, only the current one shows -->
+      <div class="stack">
+        <h1 class="red-title show-1">DOG</h1>
+        <h1 class="red-title show-2">CAT</h1>
+        <h1 class="red-title show-3">SURICAT</h1>
+        <h1 class="red-title show-4">ORYCTO</h1>
+      </div>
+
+      <!-- CARDS: all 4 stacked in one ring. the CSS moves each one to
+           center / right / left / back depending on which radio is checked -->
+      <div class="ring">
+        <a class="card card-1" href="dog.html"><img src="images/dog.png" alt="Dog: open Dog's character page"></a>
+        <a class="card card-2" href="cat.html"><img src="images/cat.png" alt="Cat: open Cat's character page"></a>
+        <a class="card card-3" href="suricat.html"><img src="images/suricat.png" alt="Suricat: open Suricat's character page"></a>
+        <a class="card card-4" href="orycto.html"><img src="images/orycto.png" alt="Orycto: open Orycto's character page"></a>
+      </div>
+
+      <div class="quote-row">
+
+        <!-- LEFT ARROWS: 1 per character, stacked. each points to the character BEFORE it
+             (DOG's left arrow points to the last character, so it loops around) -->
+        <div class="stack">
+          <label class="arrow show-1" for="char-4" aria-label="Previous character">←</label>
+          <label class="arrow show-2" for="char-1" aria-label="Previous character">←</label>
+          <label class="arrow show-3" for="char-2" aria-label="Previous character">←</label>
+          <label class="arrow show-4" for="char-3" aria-label="Previous character">←</label>
+        </div>
+
+        <!-- QUOTES: stacked, only the current one shows -->
+        <div class="stack">
+          <p class="quote character-quote show-1">"Sed ut perspiciatis unde omnis iste."</p>
+          <p class="quote character-quote show-2">"Nemo enim ipsam voluptatem quia voluptas."</p>
+          <p class="quote character-quote show-3">"Neque porro quisquam est qui dolorem."</p>
+          <p class="quote character-quote show-4">"Ut enim ad minima veniam, quis nostrum."</p>
+        </div>
+
+        <!-- RIGHT ARROWS: each points to the character AFTER it
+             (the last character's right arrow points back to DOG) -->
+        <div class="stack">
+          <label class="arrow show-1" for="char-2" aria-label="Next character">→</label>
+          <label class="arrow show-2" for="char-3" aria-label="Next character">→</label>
+          <label class="arrow show-3" for="char-4" aria-label="Next character">→</label>
+          <label class="arrow show-4" for="char-1" aria-label="Next character">→</label>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

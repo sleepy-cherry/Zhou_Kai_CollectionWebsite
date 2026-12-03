@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Player: playing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- this is the PLAYING version of the tiny player page.
+     it has the YouTube song inside it, so the song plays while this page is showing -->
+<body class="player-body">
+
+  <div class="controls">
+    <span class="control">&#9664;&#xFE0E;&#9664;&#xFE0E;</span>
+
+    <!-- ❚❚ goes back to player.html. that page has no song,
+         so leaving this page is what stops the music -->
+    <a class="control play-button" href="player.html" aria-label="Pause song">&#10074;&#10074;</a>
+
+    <span class="control">&#9654;&#xFE0E;&#9654;&#xFE0E;</span>
+  </div>
+
+  <!-- the song: YouTube's player, made tiny and see-through so only the sound comes through
+       - ?autoplay=1 at the end of the link = start playing as soon as it loads
+       - allow="autoplay" = lets it play sound
+       - referrerpolicy tells YouTube which site the player is on (YouTube needs this to load) -->
+  <iframe class="song"
+          src="https://www.youtube.com/embed/PRXS2kDFVIY?autoplay=1"
+          title="Song"
+          allow="autoplay; encrypted-media"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+</body>
+</html>

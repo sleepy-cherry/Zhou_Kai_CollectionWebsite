@@ -1,0 +1,1460 @@
+/* =============== NOTES =============== */
+/* COLOR LIST (change a color here, then search the file for the code to swap it everywhere)
+    - #17161f = page background
+    - #2c2b3a = panel background (gray boxes behind columns)
+    - #1e1d29 = darker boxes inside panels
+    - #55546a = dim gray (placeholders, empty bar track)
+    - #00e5ff = cyan (borders, open tab, quotes)
+    - #ff000d = red (titles, arrows, vitals bars)
+    - #d5d9e3 = light gray body text
+
+  FONTS (from Google Fonts, loaded in the HTML <head>)
+    - "Gidugu" = titles and buttons
+    - "DM Sans" weight 300 (light) = body text
+
+  grid: lines things up in rows and columns
+    - display: grid turns a box into a grid
+    - grid-template-columns: sets how many columns and how wide
+      -> eg. 1fr 1fr 1fr is 3 equal columns, auto is "as wide as the content"
+    - row-gap / column-gap: space between rows / columns
+    - with no grid-template-columns, a grid is 1 column and each item gets its own row
+
+  grid-template-areas: map of the layout
+    - each set of quotes is one row, each word is a cell
+    - grid-area: puts an item onto its spot on the map
+
+  justify-items / align-items: lines items up INSIDE their cells
+    - justify = left / center / right
+    - align = top / center / bottom
+
+  <details> + <summary>: built-in HTML open/close box, no JavaScript
+    - <summary> is the clickable title
+    - everything else inside <details> only shows when it's open
+    - giving them all name="tabs" means only ONE can be open at a time
+    - details[open] = styles for whichever one is open
+
+  z-index: stacking order
+    - higher number = closer to the front
+    - grid items can use z-index without needing position: relative
+
+  transition: smoothly changes a property when it changes (eg. on hover, or when JS adds a class)
+    - transition: opacity 0.3s = fade over 0.3 seconds
+    - goes on the NORMAL state, not the :hover / .open state
+      -> that way it animates both ways (in AND out)
+
+  @keyframes + animation: an animation that plays by itself when an element appears
+    - @keyframes name { from { ... } to { ... } } = start and end looks
+    - animation: name 0.4s ease-out = play that animation over 0.4 seconds
+    - if "to" is left out, it animates to the element's normal look
+
+  transform: moves / resizes something WITHOUT moving anything around it
+    - translateX(-100%) = slide left by its own full width (off screen)
+    - translateY(-10px) = 10px up
+    - scale(1.2) = 120% size, scale(0.95) = 95% size
+
+  ease / ease-out: the speed of the movement
+    - ease-out = starts fast, slows down at the end (feels natural)
+
+  CSS-ONLY TRICKS (this version has no JavaScript at all)
+
+  :target: styles the element whose id is at the end of the page address
+    - clicking <a href="#menu"> adds #menu to the address -> #menu becomes the "target"
+    - .menu:target = the menu, but only while it's the target (= open)
+    - clicking <a href="#"> clears the target -> the menu closes
+
+  radio buttons + :checked: CSS's way of remembering a choice
+    - radio buttons with the same name = only one can be checked at a time
+    - #char-2:checked = "while radio button char-2 is checked"
+    - <label for="char-2"> = clicking the label checks that radio button
+
+  ~ (sibling selector): "any element after this one, inside the same parent"
+    - eg. #char-1:checked ~ .ring = the .ring that comes after #char-1
+
+  translateX(%): a percentage slide is a percentage of the element's OWN width
+    - eg. translateX(75%) on a 300px card = 225px, on a 200px card = 150px
+      -> so it still fits when the cards shrink on phones
+
+  pointer-events: none: the element ignores clicks (they pass straight through)
+
+  <iframe>: a window that shows another web page inside this one
+    - the home page's music buttons are a tiny page (player.html) inside an iframe
+    - links clicked inside an iframe only change what's in the iframe, not the whole page
+
+  text-decoration-color: the color of the underline
+    - transparent = underline is there but invisible, so it can FADE in on hover
+    - text-underline-offset: space between the text and its underline
+
+  overflow-x: hidden: cuts off anything poking out past the left / right edge
+    - stops the page from scrolling sideways
+
+  ::before / ::after: 2 extra boxes CSS can add to any element, without touching the HTML
+    - body::before = an extra box at the start of the page, body::after = at the end
+    - they only show up if they have content: "" (empty quotes = an empty box)
+    - used for the eye border, so it's on every page without editing every HTML file
+
+  position: fixed: stuck to the SCREEN instead of the page
+    - stays in the same spot when you scroll
+
+  background-repeat: repeat-x: repeats a background image sideways only (x = left to right)
+*/
+
+
+/* =============== SHARED: PAGE SETUP =============== */
+
+/*
+    - margin: 0 removes the browser's default white edge around the page
+    - font-weight: 300 is DM Sans light
+*/
+/*
+    - padding: 72px 0 = room at the top and bottom for the eye border,
+      so nothing on the page hides underneath it
+*/
+body {
+  margin: 0;
+  padding: 72px 0;
+  background-color: #17161f;
+  color: #d5d9e3;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 300;
+}
+
+/*
+    - color: inherit makes links the same color as the text around them
+    - text-decoration: none removes the default underline
+*/
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+    - display: block removes the small gap browsers leave under images
+    - width: 100% makes images fill their box
+    - object-fit: contain fits the whole drawing in its box without cropping
+*/
+img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+}
+
+/*
+    - padding: 30px 5% adds space around every page (5% of the screen on the sides)
+*/
+.page {
+  padding: 30px 5%;
+}
+
+
+/* =============== SHARED: BUILDING BLOCKS =============== */
+/* small classes used on both pages */
+
+/* ☰ in the top left
+    - opens the slide-in menu (see MENU section)
+*/
+.menu-icon {
+  color: #00e5ff;
+  font-size: 32px;
+}
+
+/* big red headings
+    - margin: 0 removes the default space above/below headings
+*/
+.red-title {
+  margin: 0;
+  color: #ff000d;
+  font-family: "Gidugu", sans-serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+/* cyan quote text
+    - font-weight: 700 = DM Sans bold, so it stands out from the light body text
+*/
+.quote {
+  margin: 0;
+  color: #00e5ff;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* red ← → arrows */
+.arrow {
+  color: #ff000d;
+  font-size: 32px;
+}
+
+/* gray box standing in for art that isn't drawn yet */
+.placeholder {
+  background-color: #55546a;
+}
+
+
+/* =============== PAGE 1: CHARACTER SELECT (CSS-only carousel) =============== */
+/* HOW IT WORKS
+    - there's 1 hidden radio button per character (#char-1 to #char-4)
+    - radio buttons with the same name = only ONE can be checked at a time
+      -> whichever one is checked = the character in the middle
+    - the arrows are <label>s. clicking a label checks the radio button
+      its for="" points to (like clicking the circle itself)
+    - CSS checks which radio is checked (:checked) and slides / shows things to match
+*/
+
+/*
+    - display: grid with no columns set = 1 column, so the name,
+      cards and quote each get their own row
+    - justify-items: center centers each row left-to-right
+    - min-height: 70vh = at least 70% of the screen's height tall
+      (not 100%, because the eye border and the ☰ take up space too)
+      (vh = 1% of the screen height)
+    - align-content: center moves the rows to the middle of that height,
+      so the carousel sits in the center of the screen top-to-bottom
+    - row-gap: 24px adds space between the rows
+*/
+.select {
+  display: grid;
+  justify-items: center;
+  min-height: 70vh;
+  align-content: center;
+  row-gap: 24px;
+}
+
+/* the radio buttons
+    - display: none hides them, the labels (arrows) still work
+*/
+.radio {
+  display: none;
+}
+
+
+/* ---- Stacks: name, quote and arrows ---- */
+
+/* a stack holds 4 versions of something (1 per character) in the same spot
+    - display: grid + every child in row 1 / column 1 = all on top of each other
+*/
+.stack {
+  display: grid;
+  justify-items: center;
+}
+
+/* every version starts hidden
+    - .stack > * = every item directly inside a .stack
+    - opacity: 0 = invisible
+    - visibility: hidden = also can't be clicked (important for the arrows,
+      otherwise you'd click an invisible arrow sitting on top)
+    - transition: fades between versions instead of switching instantly
+*/
+.stack > * {
+  grid-row: 1;
+  grid-column: 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+/* show only the current character's name, quote and arrows
+    - #char-1:checked = "when radio button 1 is the checked one"
+    - ~ = any sibling that comes AFTER it in the HTML
+    - * = any element, so "~ * .show-1" means a .show-1 anywhere inside
+      the elements that come after the radio buttons
+*/
+#char-1:checked ~ * .show-1,
+#char-2:checked ~ * .show-2,
+#char-3:checked ~ * .show-3,
+#char-4:checked ~ * .show-4 {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ---- Rotating ring of cards ---- */
+/* think of the 4 cards sitting around a circle, seen from the front:
+                [ BACK ]          <- hidden behind the middle card
+        [ LEFT ]  [ CENTER ]  [ RIGHT ]
+    - CENTER = current character (front, big, cyan border)
+    - RIGHT  = next character      (behind, smaller, faded)
+    - LEFT   = previous character  (behind, smaller, faded)
+    - BACK   = the 4th card, hidden behind the center
+   clicking → moves every card one spot around the circle:
+   right -> center -> left -> back -> right ...
+   the cards never jump, they just get new positions, and the
+   transition animates them sliding there
+*/
+
+/* the ring
+    - display: grid + every card in row 1 / column 1 = all 4 cards stacked
+      in the SAME spot (same trick as the name stack)
+    - justify-items: center centers the stack
+    - each card then slides left or right of that spot with transform
+*/
+.ring {
+  display: grid;
+  justify-items: center;
+}
+
+/* every card starts in the BACK position
+    - grid-row / grid-column: 1 = all in the same cell
+    - transform: scale(0.6) = small, hidden behind the center card
+    - opacity: 0 = invisible
+    - z-index: 1 = furthest back
+    - pointer-events: none = can't be clicked
+    - transition: transform (slide + size), opacity (fade) and border all animate.
+      z-index is in there too so cards swap front/back partway through the slide
+*/
+.card {
+  grid-row: 1;
+  grid-column: 1;
+  width: 300px;
+  height: 400px;
+  background-color: #2c2b3a;
+  border: 4px solid #2c2b3a;
+  transform: scale(0.6);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.6s ease-in-out, opacity 0.6s, z-index 0.6s, border-color 0.6s;
+}
+
+/* the image fills the whole card */
+.card img {
+  height: 100%;
+}
+
+/* CENTER position = the checked character
+    - translateX(0) = stays in the middle
+    - scale(1) = full size
+    - z-index: 3 = in front of everything
+    - pointer-events: auto = clickable again (opens their page)
+*/
+#char-1:checked ~ .ring .card-1,
+#char-2:checked ~ .ring .card-2,
+#char-3:checked ~ .ring .card-3,
+#char-4:checked ~ .ring .card-4 {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  z-index: 3;
+  border-color: #00e5ff;
+  pointer-events: auto;
+}
+
+/* RIGHT position = the character AFTER the checked one
+    - translateX(75%) = slides right by 75% of its own width (225px on a 300px card)
+      -> less than 100%, so it tucks partly behind the center card
+    - scale(0.85) = a bit smaller so it looks further away
+    - z-index: 2 = behind the center card, in front of the back card
+    - the last line loops: after card 4 comes card 1
+*/
+#char-1:checked ~ .ring .card-2,
+#char-2:checked ~ .ring .card-3,
+#char-3:checked ~ .ring .card-4,
+#char-4:checked ~ .ring .card-1 {
+  transform: translateX(75%) scale(0.85);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+/* LEFT position = the character BEFORE the checked one
+    - translateX(-75%) = same as the right side, but negative = left
+    - the first line loops: before card 1 comes card 4
+*/
+#char-1:checked ~ .ring .card-4,
+#char-2:checked ~ .ring .card-1,
+#char-3:checked ~ .ring .card-2,
+#char-4:checked ~ .ring .card-3 {
+  transform: translateX(-75%) scale(0.85);
+  opacity: 0.5;
+  z-index: 2;
+}
+
+/* (no BACK rule needed: whichever card isn't center, right or left
+    keeps the starting .card look = back position) */
+
+
+
+/* ---- Quote + arrows row ---- */
+
+/* ← quote → row
+    - grid-template-columns: auto auto auto = 3 columns, each as wide as its content
+    - align-items: center lines the arrows up with the middle of the quote
+    - column-gap: 30px adds space between the arrows and the quote
+*/
+.quote-row {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  column-gap: 30px;
+}
+
+/* quote: max-width keeps long quotes wrapping onto 2 lines */
+.character-quote {
+  max-width: 300px;
+}
+
+/* arrows (labels)
+    - cursor: pointer shows a hand, labels don't do that on their own
+    - transition: listed again here with transform added, because this rule
+      would otherwise replace the fade transition from .stack > *
+*/
+.arrow {
+  cursor: pointer;
+  transition: opacity 0.4s, visibility 0.4s, transform 0.2s;
+}
+
+/* arrows grow a little on hover */
+.arrow:hover {
+  transform: scale(1.25);
+}
+
+
+
+/* =============== PAGE 2: DOG'S PAGE =============== */
+
+/*
+    - grid-template-columns: 1fr 1.1fr 1fr makes 3 columns,
+      the middle one slightly wider
+    - align-items: start lines all 3 columns up at the top
+      (without it, shorter columns would stretch to match the tallest)
+*/
+.character {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  column-gap: 30px;
+  align-items: start;
+}
+
+/* gray box behind the left and right columns
+    - display: grid with no columns = everything inside stacks in rows
+    - row-gap: 10px adds space between the boxes inside
+*/
+.panel {
+  padding: 10px;
+  background-color: #2c2b3a;
+  display: grid;
+  row-gap: 10px;
+}
+
+
+/* ---- Left column ---- */
+
+/* portrait: shows just the top of Dog's drawing (the face)
+    - object-fit: cover crops instead of fitting the whole drawing
+    - object-position: center 15% moves the crop up near the head
+*/
+.portrait {
+  height: 220px;
+  object-fit: cover;
+  object-position: center 15%;
+  background-color: #1e1d29;
+}
+
+/* close-up headshots (Dog + Cat)
+    - object-position: center keeps the crop in the middle,
+      since the face is already in the middle of these drawings
+*/
+.headshot {
+  object-position: center;
+}
+
+/* dark box behind the quote */
+.quote-box {
+  padding: 12px;
+  background-color: #1e1d29;
+}
+
+/* NOTES box */
+.notes {
+  padding: 14px 20px;
+  background-color: #1e1d29;
+}
+
+.notes-title {
+  margin: 0 0 8px;
+  color: #ff000d;
+  font-family: "Gidugu", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+/* each detail line
+    - border-bottom adds the thin line under each detail
+*/
+.notes li {
+  padding: 6px 0;
+  border-bottom: 1px solid #55546a;
+}
+
+
+/* ---- Middle column ---- */
+
+/*
+    - 1 column grid: name box on top, full art underneath
+*/
+.middle {
+  display: grid;
+  row-gap: 20px;
+}
+
+/* ← DOG → box
+    - grid-template-columns: auto 1fr auto makes 3 columns:
+      arrow (as wide as it needs) | name (takes ALL leftover space) | arrow
+      -> this pushes the arrows to the edges with the name in the middle
+    - align-items: center lines the arrows up with the name
+*/
+.name-box {
+  padding: 8px 20px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  border: 4px solid #00e5ff;
+}
+
+/* dim arrows that turn cyan on hover */
+.name-arrow {
+  color: #55546a;
+  font-size: 30px;
+}
+
+.name-arrow:hover {
+  color: #00e5ff;
+}
+
+/* DOG
+    - text-decoration: underline adds the line under the name
+*/
+.name {
+  margin: 0;
+  color: #00e5ff;
+  font-family: "Gidugu", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  text-align: center;
+  text-decoration: underline;
+}
+
+/* box holding the 2 versions of the drawing
+    - display: grid lets both images share the SAME cell (see below)
+*/
+.full-art {
+  padding: 10px;
+  display: grid;
+  background-color: #1e1d29;
+  border: 4px solid #00e5ff;
+}
+
+/* both images
+    - grid-row: 1 + grid-column: 1 puts BOTH images in row 1, column 1,
+      so they sit exactly on top of each other (like layers in Figma)
+    - height: 480px sets the drawing size, object-fit: contain (from img above)
+      fits the whole drawing inside it
+*/
+.full-art img {
+  grid-row: 1;
+  grid-column: 1;
+  height: 480px;
+}
+
+/* bloody version, on the top layer
+    - opacity: 0 makes it invisible, so you see the clean drawing underneath
+    - transition: fades it in/out over 0.3 seconds instead of switching instantly
+*/
+.art-blood {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* when the mouse is over the box, the bloody version shows
+    - .full-art:hover .art-blood = "the .art-blood image, while the mouse is
+      over .full-art"
+*/
+.full-art:hover .art-blood {
+  opacity: 1;
+}
+
+
+/* ---- Right column: tabs ---- */
+
+/* each tab box
+    - border is the same color as the background so it's invisible
+      until the tab opens (then it turns cyan below)
+*/
+.tab {
+  padding: 14px;
+  background-color: #1e1d29;
+  border: 4px solid #1e1d29;
+}
+
+/* the open tab
+    - .tab[open] = only the tab that's currently open
+*/
+.tab[open] {
+  border-color: #00e5ff;
+}
+
+/* the clickable tab title
+    - list-style: none hides the little triangle browsers add
+    - cursor: pointer shows a hand so people know it's clickable
+*/
+.tab summary {
+  list-style: none;
+  color: #ff000d;
+  font-family: "Gidugu", sans-serif;
+  font-size: 32px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* hides the triangle in Safari too */
+.tab summary::-webkit-details-marker {
+  display: none;
+}
+
+/* open tab's title turns cyan and gets space under it */
+.tab[open] summary {
+  color: #00e5ff;
+  margin-bottom: 12px;
+}
+
+.tab p {
+  line-height: 1.5;
+}
+
+
+/* ---- Vitals bars ---- */
+
+/* dashed line under the VITALS title, like the reference */
+.vitals {
+  padding-top: 12px;
+  border-top: 1px dashed #ff000d;
+  display: grid;
+  row-gap: 18px;
+}
+
+/* one vital: name + level on top, bar underneath
+    - grid-template-columns: 1fr auto = name takes the space, level sits on the right
+    - grid-template-areas map:
+        "name  level"   <- row 1
+        "bar   bar"     <- row 2: bar spans both columns
+*/
+.vital {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "name  level"
+    "bar   bar";
+  row-gap: 4px;
+  align-items: end;
+}
+
+.vital-name {
+  grid-area: name;
+  margin: 0;
+  color: #ff000d;
+  font-family: "Gidugu", sans-serif;
+  font-size: 22px;
+}
+
+.vital-level {
+  grid-area: level;
+  margin: 0;
+  color: #ff000d;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* the empty track behind the bar */
+.bar {
+  grid-area: bar;
+  height: 8px;
+  background-color: #2c2b3a;
+}
+
+/* the red filled part
+    - height: 100% fills the track top to bottom
+    - the width comes from the level classes below
+*/
+.fill {
+  height: 100%;
+  background-color: #ff000d;
+}
+
+/* how full each bar is
+    - add one of these classes next to "fill" in the HTML
+      -> eg. class="fill high" makes a bar 75% full
+*/
+.low      { width: 25%; }
+.normal   { width: 50%; }
+.high     { width: 75%; }
+.critical { width: 95%; }
+
+
+/* =============== HOME PAGE (index.html) =============== */
+/* made for phone screens. on bigger screens it stays phone-sized in the middle */
+
+/* wrapper around the whole home page
+    - the character hangs off the right edge. overflow: hidden cuts it off at the
+      screen edge so the page can't scroll sideways (phones ignore this on <body>,
+      so it goes on a wrapper box instead)
+*/
+.home-page {
+  overflow: hidden;
+}
+
+/* the big cyan-bordered box
+    - width: 94% of the screen, but max-width stops it at 460px on big screens
+    - margin: 50px auto = space above/below, auto on the sides centers it
+    - position: relative = the cat + character measure their spots from this box
+    - display: grid + grid-template-areas = 3 rows: title, tabs, content
+    - grid-template-columns: 100% = the column is exactly the box's width.
+      without it, something wide (like the row of tabs) stretches the column
+      and pushes everything past the box's right edge
+*/
+.home {
+  position: relative;
+  width: 94%;
+  max-width: 460px;
+  margin: 50px auto;
+  padding: 50px 22px 40px;
+  box-sizing: border-box;
+  background-color: #2c2b3a;
+  border: 4px solid #00e5ff;
+  display: grid;
+  grid-template-columns: 100%;
+  row-gap: 20px;
+  grid-template-areas:
+    "title"
+    "nav"
+    "content";
+}
+
+/* ---- Assigns each box a spot on the map ---- */
+.title-box { grid-area: title; }
+.nav       { grid-area: nav; }
+.home-box  { grid-area: content; }
+
+/* Dog icon hanging off the top left corner
+    - position: absolute takes it out of the grid so it can sit on top
+    - negative top / left pull it past the box's corner
+    - z-index: 2 keeps it in front of the title box
+*/
+.mascot {
+  position: absolute;
+  top: -50px;
+  left: -20px;
+  width: 130px;
+  z-index: 2;
+}
+
+/* Cat hanging off the bottom right corner
+    - right: -40px pushes it 40px past the right edge
+    - bottom: -40px pushes it 40px below the box
+    - pointer-events: none = taps go straight through the drawing,
+      otherwise it would block the ▶ button underneath it
+*/
+.home-character {
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 190px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+/* ---- Title ---- */
+
+.title-box {
+  padding: 10px;
+  background-color: #1e1d29;
+  border: 4px solid #00e5ff;
+}
+
+.home-title {
+  margin: 0;
+  color: #ff000d;
+  font-family: "Gidugu", sans-serif;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+
+/* ---- Tabs ---- */
+
+/* row of 4 tabs
+    - grid-template-columns: auto auto auto auto = 4 columns, each as wide as its word
+    - justify-content: center groups the 4 columns in the middle
+*/
+.nav {
+  padding: 8px;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  justify-content: center;
+  column-gap: 10px;
+  background-color: #1e1d29;
+  border: 4px solid #00e5ff;
+}
+
+/* each tab
+    - text-decoration: underline is always on, but text-decoration-color: transparent
+      makes it invisible until hover
+    - transition: color AND underline color fade over 0.3 seconds.
+      it's on the normal state, so it fades BOTH ways: in when you hover,
+      and back to gray when your mouse moves to the next tab
+*/
+.nav-link {
+  color: #d5d9e3;
+  font-family: "Gidugu", sans-serif;
+  font-size: 20px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+
+/* hovered tab: text and underline fade to red */
+.nav-link:hover {
+  color: #ff000d;
+  text-decoration-color: #ff000d;
+}
+
+
+/* ---- HOME PAGE box ---- */
+
+/*
+    - display: grid with no columns = everything stacks in rows
+    - row-gap: 12px between the heading, quote, text, bar and buttons
+*/
+.home-box {
+  padding: 20px;
+  background-color: #1e1d29;
+  border: 4px solid #00e5ff;
+  display: grid;
+  row-gap: 12px;
+}
+
+.home-heading {
+  margin: 0;
+  color: #ff000d;
+  font-family: "Gidugu", sans-serif;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+/* smaller quote than the shared .quote (20px) */
+.home-box .quote {
+  font-size: 16px;
+}
+
+.home-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* song bar (just for looks)
+    - grid-template-columns: 70% 10px 1fr = 3 pieces in a row:
+      red part (70%) | dot (10px) | gray part (whatever's left)
+    - align-items: center lines the thin lines up with the middle of the dot
+*/
+.song-bar {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 70% 10px 1fr;
+  align-items: center;
+}
+
+.song-played {
+  height: 3px;
+  background-color: #ff000d;
+}
+
+/* 50% rounding on a square = circle */
+.song-dot {
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ff000d;
+}
+
+.song-left {
+  height: 3px;
+  background-color: #d5d9e3;
+}
+
+/* the window showing the tiny player page
+    - border: none removes the iframe's default border
+    - height: 56px = just tall enough for the buttons
+*/
+.player-frame {
+  display: block;
+  width: 100%;
+  height: 56px;
+  border: none;
+}
+
+
+/* =============== TINY PLAYER PAGES (player.html + playing.html) =============== */
+/* these pages show inside the home page's iframe */
+
+/* transparent background so the home page's box shows through
+    - .player-body beats the body rule above, because a class is stronger than a tag
+*/
+.player-body {
+  margin: 0;
+  background-color: transparent;
+}
+
+/* ◀◀ ▶ ▶▶ row
+    - grid-template-columns: auto auto auto = 3 columns, one per button
+    - justify-content: center groups them in the middle
+    - height: 56px + align-items: center = centered top to bottom in the iframe
+*/
+.controls {
+  height: 56px;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 30px;
+}
+
+/* each button
+    - letter-spacing: -6px squeezes the 2 triangles of ◀◀ and ▶▶ together
+*/
+.control {
+  color: #00e5ff;
+  font-size: 26px;
+  letter-spacing: -6px;
+}
+
+/* the play / pause button grows a little on hover */
+.play-button {
+  letter-spacing: 0;
+  transition: transform 0.2s;
+}
+
+.play-button:hover {
+  transform: scale(1.2);
+}
+
+/* the YouTube player inside playing.html
+    - 1px, see-through and unclickable so only the sound comes through
+*/
+.song {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* =============== PAGE SLIDE (character pages) =============== */
+
+/* the whole character page (all 3 columns) slides in from the right when it opens
+    - .character is the <main> box on dog.html, cat.html, suricat.html and orycto.html
+    - animation: plays "page-slide" once, over 0.6 seconds, every time the page loads
+      -> clicking the ← → arrows opens a new page, so it looks like
+         sliding from one character to the next
+    - ease-out = starts fast, slows down as it settles into place
+*/
+.character {
+  animation: page-slide 0.6s ease-out;
+}
+
+/* starts 80px to the right and invisible, ends in its normal spot and solid */
+@keyframes page-slide {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* while the page is sliding in, it pokes past the right edge of the screen.
+   overflow-x: hidden cuts that part off so the page doesn't wobble sideways */
+.page {
+  overflow-x: hidden;
+}
+
+
+/* =============== GALLERY PAGE (gallery.html) =============== */
+
+/* bigger GALLERY heading than the shared .red-title */
+.gallery-title {
+  margin-top: 10px;
+  font-size: 64px;
+}
+
+/* the grid of pictures
+    - grid-template-columns: 1fr 1fr 1fr = 3 equal columns
+    - gap: 40px = space between the pictures, both across and down
+    - max-width + margin: auto keeps it from getting too wide, centered
+*/
+.gallery-grid {
+  max-width: 960px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+/* each picture (a link that opens its pop-up)
+    - border is the same color as the background, so it's invisible until hover
+    - transition: the lift and border color animate both ways
+*/
+.gallery-tile {
+  display: block;
+  height: 360px;
+  background-color: #2c2b3a;
+  border: 4px solid #2c2b3a;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+/* object-fit: cover = fill the whole tile and crop the extra
+   (the pop-up shows the full picture) */
+.gallery-tile img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* hover: lifts up 6px and the border fades to cyan */
+.gallery-tile:hover {
+  transform: translateY(-6px);
+  border-color: #00e5ff;
+}
+
+
+/* =============== ARTWORK POP-UP (gallery.html) =============== */
+/* HOW IT WORKS
+    - each picture in the grid links to "#art-1", "#art-2" ...
+    - clicking one adds that to the page address, so the pop-up with that id
+      becomes the :target and shows up (same trick as the menu)
+    - the ✕ links to "#close". no element has that id, so nothing is the target
+      anymore and the pop-up fades away (and the page doesn't jump to the top,
+      which plain "#" would do)
+*/
+
+/* the pop-up: covers the screen between the eye border strips
+    - position: fixed + top/bottom 72px = fills the screen, but stops at the border
+    - z-index: 15 = in front of the page, behind the eye border (20) and menu (30)
+    - overflow-y: auto = scrolls if it's taller than the screen (phones)
+    - display: grid + place-items: center = picture + info in the middle
+    - opacity: 0 + visibility: hidden = hidden until it's the :target
+    - transition: fades in AND out
+*/
+.artwork {
+  position: fixed;
+  top: 72px;
+  bottom: 72px;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  padding: 30px 5%;
+  box-sizing: border-box;
+  background-color: #17161f;
+  overflow-y: auto;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* open pop-up = the one whose id is in the address */
+.artwork:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* picture on the left, info on the right
+    - grid-template-columns: 1fr 1fr = 2 equal columns
+    - position: relative = the ✕ measures its spot from this box
+    - scale(0.95) -> scale(1) when open = grows slightly into place as it fades in
+*/
+.artwork-box {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 60px;
+  align-items: center;
+  transform: scale(0.95);
+  transition: transform 0.3s;
+}
+
+.artwork:target .artwork-box {
+  transform: scale(1);
+}
+
+/* the full picture
+    - max-height: 70vh = never taller than 70% of the screen
+    - object-fit: contain (from the img rule) = shows the WHOLE picture, no cropping
+*/
+.artwork-image {
+  max-height: 70vh;
+}
+
+/* ✕ in the top right corner of the box */
+.artwork-close {
+  position: absolute;
+  top: -20px;
+  right: 0;
+  z-index: 1;
+  color: #d5d9e3;
+  font-size: 28px;
+}
+
+.artwork-close:hover {
+  color: #ff000d;
+}
+
+/* title, text box and player stacked in rows */
+.artwork-info {
+  display: grid;
+  row-gap: 20px;
+}
+
+.artwork-title {
+  margin: 0;
+  color: #ff000d;
+  font-family: "Gidugu", sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+/* cyan-bordered text box
+    - text-align: justify lines the text up on both the left and right edges, like the mockup
+*/
+.artwork-text {
+  margin: 0;
+  padding: 24px;
+  background-color: #1e1d29;
+  border: 4px solid #00e5ff;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* song bar: 80% wide, centered under the text box
+    (uses the same .song-bar pieces as the home page) */
+.artwork-info .song-bar {
+  width: 80%;
+  justify-self: center;
+  margin-top: 30px;
+}
+
+
+/* =============== EYE BORDER (top + bottom of every page) =============== */
+
+/* both strips
+    - content: "" turns the empty ::before / ::after boxes on
+    - position: fixed + left: 0 + width: 100% = full screen width, stuck to the screen
+    - background-image: the eye GIF (it keeps animating as a background)
+    - background-repeat: repeat-x = the GIF repeats left to right across the whole strip
+    - background-size: 72px 72px = shows each GIF tile at 72 x 72px
+      (the file is 160px, so it stays sharp on phone screens)
+    - background-color fills behind the see-through parts, so page content
+      scrolling underneath doesn't show through the eyes
+    - z-index: 20 = in front of the page (but behind the open menu, which is 30)
+    - pointer-events: none = clicks go straight through the border
+*/
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background-color: #17161f;
+  background-image: url("images/eyes-border.gif");
+  background-repeat: repeat-x;
+  background-size: 72px 72px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* top strip */
+body::before {
+  top: 0;
+}
+
+/* bottom strip */
+body::after {
+  bottom: 0;
+}
+
+/* no border inside the tiny music player pages (they show inside the home page) */
+.player-body {
+  padding: 0;
+}
+
+.player-body::before,
+.player-body::after {
+  display: none;
+}
+
+
+/* =============== MENU BUTTONS =============== */
+/* ☰ and ✕ are links (<a>) that open / close the menu
+    - cursor: pointer shows a hand on hover
+*/
+.menu-icon,
+.menu-close {
+  cursor: pointer;
+}
+
+
+/* =============== MENU (slides in from the left) =============== */
+
+/* the menu panel
+    - position: fixed keeps it stuck to the screen, on top of the page
+    - z-index: 30 puts it in front of everything else, even the eye border
+    - display: grid with no columns = everything stacks in rows
+    - align-content: start keeps the rows at the top (not stretched down the panel)
+    - transform: translateX(-100%) slides it left by its full width = hidden off screen
+    - visibility: hidden also hides it from the keyboard (Tab key) while it's closed
+    - transition: animates the slide over 0.35 seconds, both opening AND closing
+*/
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 280px;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #2c2b3a;
+  display: grid;
+  align-content: start;
+  row-gap: 22px;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.35s ease-out, visibility 0.35s;
+}
+
+/* the open menu
+    - clicking ☰ (href="#menu") makes the menu the :target
+    - translateX(0) = slides back to its normal spot, on screen
+    - clicking ✕ (href="#") clears the target, so it slides back out
+*/
+.menu:target {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* ✕ close button
+    - justify-self: end pushes it to the right side of its row
+*/
+.menu-close {
+  justify-self: end;
+  color: #d5d9e3;
+  font-size: 24px;
+}
+
+.menu-title {
+  margin: 0;
+  color: #00e5ff;
+  font-family: "Gidugu", sans-serif;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+/* each menu button
+    - dim gray text + near-black border = a page you're NOT on
+    - transition: color and border fade instead of switching instantly
+*/
+.menu-link {
+  padding: 10px;
+  background-color: #1e1d29;
+  border: 4px solid #111;
+  color: #55546a;
+  font-family: "Gidugu", sans-serif;
+  font-size: 30px;
+  text-align: center;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.menu-link:hover {
+  color: #d5d9e3;
+}
+
+/* the page you're on gets cyan */
+.menu-link.current {
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+
+/* =============== TAB ANIMATION =============== */
+
+/* border + title color fade instead of switching instantly */
+.tab {
+  transition: border-color 0.3s;
+}
+
+.tab summary {
+  transition: color 0.3s;
+}
+
+/* what's inside a tab (has class="tab-content" in the HTML)
+    - plays "tab-open" each time the tab opens
+    - closing is instant: <details> hides its content right away,
+      so only opening can be animated with plain CSS
+*/
+.tab[open] .tab-content {
+  animation: tab-open 0.4s ease-out;
+}
+
+/* starts invisible and 10px up, ends normal = fades and slides down into place */
+@keyframes tab-open {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* vitals bars fill up from empty each time VITALS opens
+    - "from" only: starts at width 0, ends at the width its level class gives it
+*/
+.tab[open] .fill {
+  animation: fill-grow 0.8s ease-out;
+}
+
+@keyframes fill-grow {
+  from {
+    width: 0;
+  }
+}
+
+
+/* =============== VERY SMALL PHONES (narrower than 360px) =============== */
+
+@media (max-width: 360px) {
+/* tabs: 4 in a row -> 2 rows of 2, so they don't spill out of the box */
+  .nav {
+    grid-template-columns: auto auto;
+    row-gap: 4px;
+  }
+
+/* smaller title so it fits */
+  .home-title {
+    font-size: 60px;
+  }
+}
+
+
+/* =============== SMALL SCREENS (narrower than 900px) =============== */
+
+@media (max-width: 900px) {
+/* gallery: 3 columns -> 2 columns, shorter tiles */
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .gallery-tile {
+    height: 240px;
+  }
+
+/* pop-up: matches the thinner eye border, picture stacks ON TOP of the info.
+   align-items: start keeps the top visible when it needs to scroll */
+  .artwork {
+    top: 56px;
+    bottom: 56px;
+    place-items: start center;
+  }
+
+  .artwork-box {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+    padding-top: 30px;
+  }
+
+  .artwork-close {
+    top: -10px;
+  }
+
+  .artwork-image {
+    max-height: 55vh;
+  }
+
+/* justify leaves big gaps between words in a narrow box, so plain left-align on phones */
+  .artwork-text {
+    text-align: left;
+  }
+
+/* thinner eye border on small screens */
+  body {
+    padding: 56px 0;
+  }
+
+  body::before,
+  body::after {
+    height: 56px;
+    background-size: 56px 56px;
+  }
+
+  .player-body {
+    padding: 0;
+  }
+
+/* character select: smaller cards so the ring fits a phone
+    - the side cards use translateX(75%), so they move in closer on their own
+*/
+  .card {
+    width: 200px;
+    height: 267px;
+  }
+
+/* overflow-x: hidden cuts off the side cards if they poke past the screen edge,
+   so the page can't wobble sideways */
+  .select {
+    overflow-x: hidden;
+  }
+
+/* Dog's page: 3 columns -> 1 column, stacked */
+  .character {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+  }
+
+  .full-art img {
+    height: 380px;
+  }
+}
+
+
+/* =============== REDUCED MOTION =============== */
+/* some people turn on "reduce motion" in their computer settings because
+   movement on screen makes them dizzy or distracted. this turns the
+   animations off for them (everything still works, it just switches instantly)
+    - * = every element on the page
+    - !important = wins over every other rule, even ones written later
+*/
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
